@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saket Niwas Girl's Hostel</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    :root {
+      --accent1: #ffb6f9;
+      --accent2: #b39ddb;
+      --text: #ffffff;
+      --overlay: rgba(25, 25, 35, 0.6);
+      --card-bg: rgba(45, 45, 65, 0.65);
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Dark overlay for better contrast */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(5px);
+      z-index: -1;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 15px;
+      color: var(--text);
+      text-shadow: 0 2px 10px var(--shadow);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, #ffb6f9, #b39ddb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px;
+    }
+
+    nav a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    nav a.active, nav a:hover {
+      background: linear-gradient(90deg, #ffb6f9, #b39ddb);
+      color: #2b213a;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    .hero {
+      text-align: center;
+      color: var(--text);
+      padding: 50px 20px 20px;
+      text-shadow: 0 2px 10px var(--shadow);
+    }
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .menu, .weekly {
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .menu.active, .weekly.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .day-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border-radius: 16px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+      padding: 25px;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .day-card h3 {
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, #ffb6f9, #b39ddb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .meal h4 {
+      color: var(--accent1);
+      display: inline-block;
+      margin-right: 5px;
+      font-weight: 600;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text);
+      text-shadow: 0 1px 5px var(--shadow);
+      padding: 25px 10px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <header>
+      <h1>Welcome To Saket Niwas Girl's Hostel</h1>
+      <h2>Hostel Food Menu</h2>
+      <p>Healthy • Tasty • Handmade</p>
+    </header>
+
+    <nav>
+      <a id="todayTab" class="active">Today's Menu</a>
+      <a id="weeklyTab">Weekly Menu</a>
+    </nav>
+
+    <section class="hero">
+      <h2>Wholesome Meals Served Daily 💖</h2>
+      <p>Eat fresh, stay healthy, and enjoy every bite!</p>
+    </section>
+
+    <!-- Today's Menu -->
+    <section class="menu active" id="todaySection">
+      <h2>🍱 Today's Menu</h2>
+      <div id="Todaymenu"></div>
+    </section>
+
+    <!-- Weekly Menu -->
+    <section class="weekly" id="weeklySection">
+      <h2>🍽️ Full Week Menu</h2>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <footer>
+      <p>© 2025 Hostel Menu | Crafted with Saket Niwas</p>
+    </footer>
+  </div>
+
+  <script>
+    const weekMenu = [
+      { day: "Monday", breakfast: "Ruti Bhaja", lunch: "Biriyani", dinner: "Soya Curry" },
+      { day: "Tuesday", breakfast: "Upma Matar Curry", lunch: "Bhata, Potal Curry, Bhaja, Dali", dinner: "Ghanta Curry" },
+      { day: "Wednesday", breakfast: "Puri Curry", lunch: "Besan Curry, Dahi Baigana", dinner: "Chole" },
+      { day: "Thursday", breakfast: "Sandwich", lunch: "Dalma, Aloo Bharta, Papad, Khata", dinner: "Chili Soya" },
+      { day: "Friday", breakfast: "Chowmin", lunch: "Paneer Curry, Dahi, Salad", dinner: "Ruti Vendi Aloo Bhaja / Kofta (alternate)" },
+      { day: "Saturday", breakfast: "Idli Sambar", lunch: "Bhata, Dali, Bandha Kobi Bhaja, Aloo Bhaja", dinner: "Ruti Tadka" },
+      { day: "Sunday", breakfast: "Chakuli Chutney", lunch: "Chilli Paneer", dinner: "Paratha Aloo Curry" }
+    ];
+
+    const today = new Date().getDay();
+    const todayIndex = today === 0 ? 6 : today - 1;
+    const TodaymenuDiv = document.getElementById("Todaymenu");
+    const item = weekMenu[todayIndex];
+
+    TodaymenuDiv.innerHTML = `
+      <div class="day-card">
+        <h3>${item.day}</h3>
+        <div class="meal"><h4>Breakfast:</h4> ${item.breakfast}</div>
+        <div class="meal"><h4>Lunch:</h4> ${item.lunch}</div>
+        <div class="meal"><h4>Dinner:</h4> ${item.dinner}</div>
+      </div>
+    `;
+
+    const weekGrid = document.getElementById("weekGrid");
+    weekMenu.forEach(meal => {
+      const card = document.createElement("div");
+      card.className = "day-card";
+      card.innerHTML = `
+        <h3>${meal.day}</h3>
+        <div class="meal"><h4>Breakfast:</h4> ${meal.breakfast}</div>
+        <div class="meal"><h4>Lunch:</h4> ${meal.lunch}</div>
+        <div class="meal"><h4>Dinner:</h4> ${meal.dinner}</div>
+      `;
+      weekGrid.appendChild(card);
+    });
+
+    const todayTab = document.getElementById("todayTab");
+    const weeklyTab = document.getElementById("weeklyTab");
+    const todaySection = document.getElementById("todaySection");
+    const weeklySection = document.getElementById("weeklySection");
+
+    todayTab.addEventListener("click", () => {
+      todaySection.classList.add("active");
+      weeklySection.classList.remove("active");
+      todayTab.classList.add("active");
+      weeklyTab.classList.remove("active");
+    });
+
+    weeklyTab.addEventListener("click", () => {
+      weeklySection.classList.add("active");
+      todaySection.classList.remove("active");
+      weeklyTab.classList.add("active");
+      todayTab.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
